@@ -11,11 +11,6 @@ on:
         required: false
         type: boolean
         default: false
-      run_seeder:
-        description: "Run idempotent TervanosDemoSeeder on server (manual only)"
-        required: false
-        type: boolean
-        default: false
 
 jobs:
   deploy:
@@ -222,6 +217,24 @@ jobs:
             "
           fi
 
+          # Ensure required Laravel runtime directories exist on cPanel (safe if they already exist)
+          lftp -p "$FTP_PORT" -u "$CLEAN_USER","$CLEAN_PASS" "$CLEAN_HOST" -e "
+            set cmd:fail-exit no;
+            set ssl:verify-certificate no;
+            set ftp:ssl-allow true;
+            set ftp:ssl-protect-data true;
+            set ftp:passive-mode true;
+            set net:timeout 20;
+            set net:max-retries 3;
+            mkdir -p ./storage/framework/views;
+            mkdir -p ./storage/framework/cache/data;
+            mkdir -p ./storage/framework/sessions;
+            mkdir -p ./storage/logs;
+            mkdir -p ./storage/app/public;
+            mkdir -p ./bootstrap/cache;
+            bye;
+          " || true
+
           # Record deployed commit only after transfer succeeds
           printf '%s\n' "$CURRENT_SHA" > /tmp/new-deploy-commit
           lftp -p "$FTP_PORT" -u "$CLEAN_USER","$CLEAN_PASS" "$CLEAN_HOST" -e "
@@ -234,20 +247,12 @@ jobs:
       - name: Run post-deploy Artisan tasks via curl (Option 2)
         env:
           DEPLOY_TOKEN: ${{ secrets.TERVANOS_DEPLOY_TOKEN }}
-          RUN_SEEDER: ${{ github.event_name == 'workflow_dispatch' && inputs.run_seeder || false }}
         run: |
           if [ -z "$DEPLOY_TOKEN" ]; then
             echo "NOTICE: TERVANOS_DEPLOY_TOKEN secret is not set yet. Skipping remote Artisan hook."
             exit 0
           fi
 
-          if [ "$RUN_SEEDER" = "true" ]; then
-            curl -sS --fail-with-body -X POST "https://tervanos.net/_deploy/run" \
-              -H "X-Deploy-Token: $DEPLOY_TOKEN" \
-              -H "Accept: application/json" \
-              -d "seed=1"
-          else
-            curl -sS --fail-with-body -X POST "https://tervanos.net/_deploy/run" \
-              -H "X-Deploy-Token: $DEPLOY_TOKEN" \
-              -H "Accept: application/json"
-          fi
+          curl -sS --fail-with-body -X POST "https://tervanos.net/_deploy/run" \
+            -H "X-Deploy-Token: $DEPLOY_TOKEN" \
+            -H "Accept: application/json"

@@ -31,6 +31,21 @@ class DeployController extends Controller
         };
 
         try {
+            // Ensure runtime storage/cache directories exist before clears, migrations, and view caching
+            $runtimeDirs = [
+                storage_path('framework/views'),
+                storage_path('framework/cache/data'),
+                storage_path('framework/sessions'),
+                storage_path('logs'),
+                storage_path('app/public'),
+                base_path('bootstrap/cache'),
+            ];
+            foreach ($runtimeDirs as $dir) {
+                if (! is_dir($dir)) {
+                    @mkdir($dir, 0775, true);
+                }
+            }
+
             // File-only clears safe to run before database tables exist
             $run('config:clear');
             $run('route:clear');

@@ -1,0 +1,39 @@
+name: Seed Tervanos Demo Database (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_seed:
+        description: "Type SEED to run the idempotent TervanosDemoSeeder on production"
+        required: true
+        type: string
+        default: "SEED"
+
+jobs:
+  seed:
+    name: Run TervanosDemoSeeder via curl
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate confirmation input
+        env:
+          CONFIRM_SEED: ${{ inputs.confirm_seed }}
+        run: |
+          if [ "$CONFIRM_SEED" != "SEED" ]; then
+            echo "Confirmation mismatch (expected 'SEED'). Aborting."
+            exit 1
+          fi
+
+      - name: Run idempotent TervanosDemoSeeder on cPanel
+        env:
+          DEPLOY_TOKEN: ${{ secrets.TERVANOS_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "ERROR: TERVANOS_DEPLOY_TOKEN secret is not configured in GitHub Repository Secrets."
+            exit 1
+          fi
+
+          curl -sS --fail-with-body -X POST "https://tervanos.net/_deploy/run" \
+            -H "X-Deploy-Token: $DEPLOY_TOKEN" \
+            -H "Accept: application/json" \
+            -d "seed=1"
