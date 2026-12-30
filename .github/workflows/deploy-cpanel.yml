@@ -6,6 +6,11 @@ on:
       - main
   workflow_dispatch:
     inputs:
+      full_sync:
+        description: "Force full FTPS mirror sync instead of git delta diff"
+        required: false
+        type: boolean
+        default: false
       run_seeder:
         description: "Run idempotent TervanosDemoSeeder on server (manual only)"
         required: false
@@ -20,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup PHP 8.4
         uses: shivammathur/setup-php@v2
@@ -31,29 +38,170 @@ jobs:
       - name: Install Composer dependencies (production)
         run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
 
-      - name: Delta-Diff Sync to cPanel via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          security: loose
-          server-dir: ./
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            .env
-            .env.example
-            tests/**
-            phpunit.xml
-            node_modules/**
-            storage/logs/**
-            storage/framework/cache/**
-            storage/framework/sessions/**
-            storage/framework/views/**
-            database/database.sqlite
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Deploy to cPanel via resilient lftp FTPS (Delta Diff)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FULL_SYNC: ${{ github.event_name == 'workflow_dispatch' && inputs.full_sync || false }}
+        run: |
+          set -euo pipefail
+
+          CURRENT_SHA="$(git rev-parse HEAD)"
+          LAST_SHA=""
+
+          # Common lftp reliability settings for cPanel Pure-FTPd
+          LFTP_OPTS="
+            set cmd:fail-exit yes;
+            set ssl:verify-certificate no;
+            set ftp:ssl-allow true;
+            set ftp:ssl-protect-data true;
+            set ftp:passive-mode true;
+            set ftp:use-feat yes;
+            set net:timeout 30;
+            set net:max-retries 8;
+            set net:reconnect-interval-base 3;
+            set net:reconnect-interval-max 15;
+          "
+
+          # Fetch previously deployed commit SHA if present
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set cmd:fail-exit no;
+            set ssl:verify-certificate no;
+            set ftp:ssl-allow true;
+            set ftp:ssl-protect-data true;
+            set ftp:passive-mode true;
+            set net:timeout 20;
+            set net:max-retries 3;
+            get .deploy-commit -o /tmp/last-deploy-commit;
+            bye;
+          " || true
+
+          if [ -f /tmp/last-deploy-commit ]; then
+            LAST_SHA="$(tr -d '[:space:]' < /tmp/last-deploy-commit)"
+          fi
+
+          MODE="full"
+          if [ "$FULL_SYNC" != "true" ] && [ -n "$LAST_SHA" ] && git cat-file -e "${LAST_SHA}^{commit}" 2>/dev/null; then
+            if git merge-base --is-ancestor "$LAST_SHA" "$CURRENT_SHA" 2>/dev/null; then
+              if git diff --quiet "$LAST_SHA" "$CURRENT_SHA" -- composer.lock composer.json; then
+                MODE="delta"
+              else
+                echo "composer.json/composer.lock changed — using full mirror to sync vendor/."
+              fi
+            fi
+          fi
+
+          if [ "$MODE" = "delta" ]; then
+            echo "Running TRUE GIT DELTA-DIFF deploy: ${LAST_SHA:0:7} -> ${CURRENT_SHA:0:7}"
+            BATCH_FILE="/tmp/lftp-delta.cmd"
+            {
+              echo "$LFTP_OPTS"
+            } > "$BATCH_FILE"
+
+            CHANGED_COUNT=0
+            CREATED_DIRS=""
+
+            while IFS=$'\t' read -r STATUS PATH1 PATH2; do
+              [ -z "$STATUS" ] && continue
+
+              # Helper to decide whether a path should be skipped
+              should_skip() {
+                case "$1" in
+                  .git*|.github/*|.env|.env.*|tests/*|phpunit.xml|node_modules/*|storage/logs/*|storage/framework/cache/*|storage/framework/sessions/*|storage/framework/views/*|storage/app/public/*|database/database.sqlite|*.pdf|.deploy-commit)
+                    return 0
+                    ;;
+                  *)
+                    return 1
+                    ;;
+                esac
+              }
+
+              case "$STATUS" in
+                D)
+                  if ! should_skip "$PATH1"; then
+                    echo "rm -f -- \"./$PATH1\"" >> "$BATCH_FILE"
+                    CHANGED_COUNT=$((CHANGED_COUNT + 1))
+                  fi
+                  ;;
+                R*)
+                  if ! should_skip "$PATH1"; then
+                    echo "rm -f -- \"./$PATH1\"" >> "$BATCH_FILE"
+                    CHANGED_COUNT=$((CHANGED_COUNT + 1))
+                  fi
+                  if [ -n "${PATH2:-}" ] && ! should_skip "$PATH2" && [ -f "$PATH2" ]; then
+                    DIR="$(dirname "$PATH2")"
+                    if [ "$DIR" != "." ] && [[ "$CREATED_DIRS" != *"|$DIR|"* ]]; then
+                      echo "mkdir -p -- \"./$DIR\"" >> "$BATCH_FILE"
+                      CREATED_DIRS="${CREATED_DIRS}|$DIR|"
+                    fi
+                    echo "put -- \"$PATH2\" -o \"./$PATH2\"" >> "$BATCH_FILE"
+                    CHANGED_COUNT=$((CHANGED_COUNT + 1))
+                  fi
+                  ;;
+                A|M|C*)
+                  TARGET="$PATH1"
+                  if [ -n "${PATH2:-}" ]; then
+                    TARGET="$PATH2"
+                  fi
+                  if ! should_skip "$TARGET" && [ -f "$TARGET" ]; then
+                    DIR="$(dirname "$TARGET")"
+                    if [ "$DIR" != "." ] && [[ "$CREATED_DIRS" != *"|$DIR|"* ]]; then
+                      echo "mkdir -p -- \"./$DIR\"" >> "$BATCH_FILE"
+                      CREATED_DIRS="${CREATED_DIRS}|$DIR|"
+                    fi
+                    echo "put -- \"$TARGET\" -o \"./$TARGET\"" >> "$BATCH_FILE"
+                    CHANGED_COUNT=$((CHANGED_COUNT + 1))
+                  fi
+                  ;;
+              esac
+            done < <(git diff --name-status "$LAST_SHA" "$CURRENT_SHA")
+
+            echo "bye" >> "$BATCH_FILE"
+            echo "Delta batch contains ${CHANGED_COUNT} file operations."
+
+            if [ "$CHANGED_COUNT" -gt 0 ]; then
+              lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" < "$BATCH_FILE"
+            else
+              echo "No deployable file changes in delta."
+            fi
+          else
+            echo "Running RESILIENT FULL MIRROR deploy for ${CURRENT_SHA:0:7} (parallel=2, auto-retry enabled)"
+            lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+              $LFTP_OPTS
+              mirror --reverse --delete --only-newer --parallel=2 --no-perms --no-umask --verbose=1 \
+                --exclude-glob .git* \
+                --exclude-glob .github/ \
+                --exclude-glob .env \
+                --exclude-glob .env.* \
+                --exclude-glob tests/ \
+                --exclude-glob phpunit.xml \
+                --exclude-glob node_modules/ \
+                --exclude-glob storage/logs/ \
+                --exclude-glob storage/framework/cache/ \
+                --exclude-glob storage/framework/sessions/ \
+                --exclude-glob storage/framework/views/ \
+                --exclude-glob storage/app/public/ \
+                --exclude-glob database/database.sqlite \
+                --exclude-glob *.pdf \
+                --exclude-glob .deploy-commit \
+                --exclude-glob .ftp-deploy-sync-state.json \
+                ./ ./ ;
+              bye;
+            "
+          fi
+
+          # Record deployed commit only after transfer succeeds
+          printf '%s\n' "$CURRENT_SHA" > /tmp/new-deploy-commit
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            $LFTP_OPTS
+            put /tmp/new-deploy-commit -o ./.deploy-commit;
+            bye;
+          "
+          echo "Recorded deployed commit: $CURRENT_SHA"
 
       - name: Run post-deploy Artisan tasks via curl (Option 2)
         env:
