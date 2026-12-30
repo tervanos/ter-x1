@@ -126,7 +126,7 @@ jobs:
               # Helper to decide whether a path should be skipped
               should_skip() {
                 case "$1" in
-                  .git*|.github/*|.env|.env.*|tests/*|phpunit.xml|node_modules/*|storage/logs/*|storage/framework/cache/*|storage/framework/sessions/*|storage/framework/views/*|storage/app/public/*|database/database.sqlite|*.pdf|.deploy-commit)
+                  .git*|.github/*|.env|.env.*|tests/*|phpunit.xml|node_modules/*|storage/logs/*|storage/framework/cache/*|storage/framework/sessions/*|storage/framework/views/*|storage/app/public/*|public/storage|public/storage/*|database/database.sqlite|*.pdf|.deploy-commit|.user.ini|php.ini|cgi-bin|cgi-bin/*|.well-known|.well-known/*|error_log|.cpanel|.cpanel/*|.cagefs|.cagefs/*)
                     return 0
                     ;;
                   *)
@@ -200,10 +200,23 @@ jobs:
                 --exclude-glob storage/framework/sessions/ \
                 --exclude-glob storage/framework/views/ \
                 --exclude-glob storage/app/public/ \
+                --exclude-glob public/storage \
+                --exclude-glob public/storage/ \
                 --exclude-glob database/database.sqlite \
                 --exclude-glob *.pdf \
                 --exclude-glob .deploy-commit \
                 --exclude-glob .ftp-deploy-sync-state.json \
+                --exclude-glob .user.ini \
+                --exclude-glob php.ini \
+                --exclude-glob cgi-bin \
+                --exclude-glob cgi-bin/ \
+                --exclude-glob .well-known \
+                --exclude-glob .well-known/ \
+                --exclude-glob error_log \
+                --exclude-glob .cpanel \
+                --exclude-glob .cpanel/ \
+                --exclude-glob .cagefs \
+                --exclude-glob .cagefs/ \
                 ./ ./ ;
               bye;
             "
