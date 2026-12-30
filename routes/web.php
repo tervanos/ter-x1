@@ -24,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [LandingController::class, 'home'])->name('home');
 Route::get('/platform', [LandingController::class, 'platform'])->name('platform');
 Route::get('/technology', [LandingController::class, 'technology'])->name('technology');
+Route::get('/ter-x1', [LandingController::class, 'terX1'])->name('ter-x1');
 Route::get('/pricing', [LandingController::class, 'pricing'])->name('pricing');
 Route::get('/about', [LandingController::class, 'about'])->name('about');
 Route::get('/faq', [LandingController::class, 'faq'])->name('faq');

@@ -22,6 +22,9 @@
           <li class="{{ request()->routeIs('technology') ? 'active' : '' }}">
             <a href="{{ route('technology') }}">Technology</a>
           </li>
+          <li class="{{ request()->routeIs('ter-x1') ? 'active' : '' }}">
+            <a href="{{ route('ter-x1') }}">Ter X.1</a>
+          </li>
           <li class="{{ request()->routeIs('pricing') ? 'active' : '' }}">
             <a href="{{ route('pricing') }}">Pricing</a>
           </li>

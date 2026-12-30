@@ -31,6 +31,7 @@
               <ul class="link-list">
                 <li><a href="{{ route('technology') }}#architecture">Technical Architecture</a></li>
                 <li><a href="{{ route('technology') }}#nvidia">NVIDIA CV Showcase</a></li>
+                <li><a href="{{ route('ter-x1') }}">Ter X.1 Vision Demo</a></li>
                 <li><a href="{{ route('home') }}#governance">Governance &amp; RBAC</a></li>
                 <li><a href="{{ route('technology') }}#scope">Implementation Scope</a></li>
               </ul>

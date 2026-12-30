@@ -15,6 +15,7 @@ class LandingPagesTest extends TestCase
             '/',
             '/platform',
             '/technology',
+            '/ter-x1',
             '/pricing',
             '/about',
             '/faq',
@@ -76,6 +77,19 @@ class LandingPagesTest extends TestCase
             ->assertSee('TensorRT')
             ->assertSee('NVIDIA Triton')
             ->assertSee('NVIDIA Jetson');
+
+        $this->get('/ter-x1')
+            ->assertOk()
+            ->assertSee('Ter X.1')
+            ->assertSee('DeepStream')
+            ->assertSee('CV-CUDA')
+            ->assertSee('TAO Toolkit')
+            ->assertSee('TensorRT')
+            ->assertSee('Triton')
+            ->assertSee('Metropolis')
+            ->assertSee('JetPack')
+            ->assertDontSee('sandbox', false)
+            ->assertDontSee('Sandbox', false);
     }
 
     public function test_contact_form_validates_required_fields(): void

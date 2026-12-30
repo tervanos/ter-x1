@@ -22,8 +22,8 @@
           <div class="col-lg-5 head-three__side fade-anim" data-on-scroll="0" data-delay="0.2">
             <p class="head-three__text">We maintain strict clarity between what runs in our initial release — Laravel, SQL, and managed evidence workflows — and the proposed NVIDIA computer vision technologies explored for future phases.</p>
             <div class="head-three__actions">
-              <a href="#nvidia" class="common-btn"><span class="btn-text">View NVIDIA stack</span><span class="btn-icon" aria-hidden="true"><i class="ri-arrow-right-s-line"></i><i class="ri-arrow-right-s-line"></i></span></a>
-              <a href="#scope" class="common-btn v2"><span class="btn-text">Scope boundaries</span></a>
+              <a href="{{ route('ter-x1') }}" class="common-btn"><span class="btn-text">Launch Ter X.1 Demo</span><span class="btn-icon" aria-hidden="true"><i class="ri-arrow-right-s-line"></i><i class="ri-arrow-right-s-line"></i></span></a>
+              <a href="#nvidia" class="common-btn v2"><span class="btn-text">View NVIDIA stack</span></a>
             </div>
           </div>
         </div>

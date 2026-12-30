@@ -27,6 +27,13 @@ class LandingController extends Controller
         ]);
     }
 
+    public function terX1(): View
+    {
+        return view('pages.ter-x1', [
+            'brand' => config('tervanos'),
+        ]);
+    }
+
     public function pricing(): View
     {
         return view('pages.pricing', [
