@@ -177,7 +177,16 @@ class IntegrationsTest extends TestCase
     {
         config(['services.deploy.token' => 'secret-deploy-token-123']);
 
-        $this->postJson('/_deploy/run')->assertForbidden();
+        $unauthorized = $this->postJson('/_deploy/run');
+        $unauthorized->assertForbidden();
+        // Stateless route outside web middleware: no session cookie should be set
+        $this->assertEmpty($unauthorized->headers->getCookies());
+
         $this->postJson('/_deploy/run', [], ['X-Deploy-Token' => 'wrong'])->assertForbidden();
+
+        // Confirm route has no 'web' middleware attached
+        $route = app('router')->getRoutes()->getByName('deploy.run');
+        $this->assertNotNull($route);
+        $this->assertNotContains('web', $route->gatherMiddleware());
     }
 }

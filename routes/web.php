@@ -3,7 +3,6 @@
 use App\Http\Controllers\Auth\FirebaseAuthController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ContactController;
-use App\Http\Controllers\DeployController;
 use App\Http\Controllers\StripeCheckoutController;
 use App\Http\Controllers\Dashboard\AuditLogController;
 use App\Http\Controllers\Dashboard\BatchController;
@@ -37,9 +36,6 @@ Route::get('/terms', [LandingController::class, 'terms'])->name('terms');
 Route::post('/checkout/stripe', [StripeCheckoutController::class, 'checkout'])->name('checkout.stripe');
 Route::get('/checkout/success', [StripeCheckoutController::class, 'success'])->name('checkout.success');
 Route::get('/checkout/cancel', [StripeCheckoutController::class, 'cancel'])->name('checkout.cancel');
-
-// Post-deploy webhook endpoint (Option 2: GitHub Actions + curl)
-Route::post('/_deploy/run', [DeployController::class, 'run'])->name('deploy.run');
 
 // Authentication
 Route::get('/login', [LoginController::class, 'show'])->name('login');

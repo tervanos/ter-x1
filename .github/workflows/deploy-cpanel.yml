@@ -242,12 +242,12 @@ jobs:
           fi
 
           if [ "$RUN_SEEDER" = "true" ]; then
-            curl -fsS -X POST "https://tervanos.net/_deploy/run" \
+            curl -sS --fail-with-body -X POST "https://tervanos.net/_deploy/run" \
               -H "X-Deploy-Token: $DEPLOY_TOKEN" \
               -H "Accept: application/json" \
               -d "seed=1"
           else
-            curl -fsS -X POST "https://tervanos.net/_deploy/run" \
+            curl -sS --fail-with-body -X POST "https://tervanos.net/_deploy/run" \
               -H "X-Deploy-Token: $DEPLOY_TOKEN" \
               -H "Accept: application/json"
           fi

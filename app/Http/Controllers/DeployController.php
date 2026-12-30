@@ -30,28 +30,50 @@ class DeployController extends Controller
             ];
         };
 
-        $run('optimize:clear');
-        $run('migrate', ['--force' => true]);
-
         try {
-            $run('storage:link');
+            // File-only clears safe to run before database tables exist
+            $run('config:clear');
+            $run('route:clear');
+            $run('view:clear');
+
+            // Run pending migrations before touching cache/sessions tables
+            $run('migrate', ['--force' => true]);
+
+            try {
+                $run('cache:clear');
+            } catch (\Throwable $e) {
+                $steps[] = [
+                    'command' => 'cache:clear',
+                    'output' => 'Skipped: '.$e->getMessage(),
+                ];
+            }
+
+            try {
+                $run('storage:link');
+            } catch (\Throwable $e) {
+                $steps[] = [
+                    'command' => 'storage:link',
+                    'output' => 'Skipped: '.$e->getMessage(),
+                ];
+            }
+
+            if ($request->boolean('seed')) {
+                $run('db:seed', [
+                    '--class' => 'Database\\Seeders\\TervanosDemoSeeder',
+                    '--force' => true,
+                ]);
+            }
+
+            $run('config:cache');
+            $run('route:cache');
+            $run('view:cache');
         } catch (\Throwable $e) {
-            $steps[] = [
-                'command' => 'storage:link',
-                'output' => 'Skipped: '.$e->getMessage(),
-            ];
+            return response()->json([
+                'ok' => false,
+                'error' => $e->getMessage(),
+                'steps' => $steps,
+            ], 500);
         }
-
-        if ($request->boolean('seed')) {
-            $run('db:seed', [
-                '--class' => 'Database\\Seeders\\TervanosDemoSeeder',
-                '--force' => true,
-            ]);
-        }
-
-        $run('config:cache');
-        $run('route:cache');
-        $run('view:cache');
 
         return response()->json([
             'ok' => true,
