@@ -50,6 +50,21 @@ jobs:
         run: |
           set -euo pipefail
 
+          # Sanitize FTP secrets (trim whitespace/CRLF, strip scheme/trailing slash)
+          CLEAN_HOST="$(printf '%s' "$FTP_SERVER" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's|^ftps\?://||I' -e 's|/.*$||')"
+          CLEAN_USER="$(printf '%s' "$FTP_USERNAME" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          CLEAN_PASS="$(printf '%s' "$FTP_PASSWORD" | tr -d '\r\n')"
+          FTP_PORT="21"
+          if [[ "$CLEAN_HOST" == *:* ]]; then
+            FTP_PORT="${CLEAN_HOST##*:}"
+            CLEAN_HOST="${CLEAN_HOST%%:*}"
+          fi
+          if [ -z "$CLEAN_HOST" ] || [ -z "$CLEAN_USER" ]; then
+            echo "ERROR: FTP_SERVER or FTP_USERNAME secret is empty after sanitization."
+            exit 1
+          fi
+          echo "Connecting via FTPS to port ${FTP_PORT}..."
+
           CURRENT_SHA="$(git rev-parse HEAD)"
           LAST_SHA=""
 
@@ -68,7 +83,7 @@ jobs:
           "
 
           # Fetch previously deployed commit SHA if present
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+          lftp -p "$FTP_PORT" -u "$CLEAN_USER","$CLEAN_PASS" "$CLEAN_HOST" -e "
             set cmd:fail-exit no;
             set ssl:verify-certificate no;
             set ftp:ssl-allow true;
@@ -164,13 +179,13 @@ jobs:
             echo "Delta batch contains ${CHANGED_COUNT} file operations."
 
             if [ "$CHANGED_COUNT" -gt 0 ]; then
-              lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" < "$BATCH_FILE"
+              lftp -p "$FTP_PORT" -u "$CLEAN_USER","$CLEAN_PASS" "$CLEAN_HOST" < "$BATCH_FILE"
             else
               echo "No deployable file changes in delta."
             fi
           else
             echo "Running RESILIENT FULL MIRROR deploy for ${CURRENT_SHA:0:7} (parallel=2, auto-retry enabled)"
-            lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+            lftp -p "$FTP_PORT" -u "$CLEAN_USER","$CLEAN_PASS" "$CLEAN_HOST" -e "
               $LFTP_OPTS
               mirror --reverse --delete --only-newer --parallel=2 --no-perms --no-umask --verbose=1 \
                 --exclude-glob .git* \
@@ -196,7 +211,7 @@ jobs:
 
           # Record deployed commit only after transfer succeeds
           printf '%s\n' "$CURRENT_SHA" > /tmp/new-deploy-commit
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
+          lftp -p "$FTP_PORT" -u "$CLEAN_USER","$CLEAN_PASS" "$CLEAN_HOST" -e "
             $LFTP_OPTS
             put /tmp/new-deploy-commit -o ./.deploy-commit;
             bye;
