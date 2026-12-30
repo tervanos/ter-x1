@@ -1,0 +1,14 @@
+/* == Bootstrap == */
+@import url(../plugins/bootstrap.min.css);
+
+/* == Remix icon == */
+@import url(../plugins/remixicon/remixicon.css);
+
+/* == Swiper Carousel == */
+@import url(../plugins/swiper-bundle.min.css);
+
+/* == Mean menu == */
+@import url(../plugins/meanmenu.min.css);
+
+/* == Lenis == */
+@import url(../plugins/lenis.css);

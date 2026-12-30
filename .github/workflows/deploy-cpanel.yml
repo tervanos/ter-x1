@@ -1,0 +1,77 @@
+name: Deploy Tervanos to cPanel (FTPS Delta Diff)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      run_seeder:
+        description: "Run idempotent TervanosDemoSeeder on server (manual only)"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  deploy:
+    name: Build & Delta-Diff Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, bcmath, curl, fileinfo, openssl, zip
+          coverage: none
+
+      - name: Install Composer dependencies (production)
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
+
+      - name: Delta-Diff Sync to cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            .env
+            .env.example
+            tests/**
+            phpunit.xml
+            node_modules/**
+            storage/logs/**
+            storage/framework/cache/**
+            storage/framework/sessions/**
+            storage/framework/views/**
+            database/database.sqlite
+
+      - name: Run post-deploy Artisan tasks via curl (Option 2)
+        env:
+          DEPLOY_TOKEN: ${{ secrets.TERVANOS_DEPLOY_TOKEN }}
+          RUN_SEEDER: ${{ github.event_name == 'workflow_dispatch' && inputs.run_seeder || false }}
+        run: |
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "NOTICE: TERVANOS_DEPLOY_TOKEN secret is not set yet. Skipping remote Artisan hook."
+            exit 0
+          fi
+
+          if [ "$RUN_SEEDER" = "true" ]; then
+            curl -fsS -X POST "https://tervanos.net/_deploy/run" \
+              -H "X-Deploy-Token: $DEPLOY_TOKEN" \
+              -H "Accept: application/json" \
+              -d "seed=1"
+          else
+            curl -fsS -X POST "https://tervanos.net/_deploy/run" \
+              -H "X-Deploy-Token: $DEPLOY_TOKEN" \
+              -H "Accept: application/json"
+          fi

@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to sensitive files and directories
+    RewriteRule ^(\.env|\.git|\.github|composer\.(json|lock)|phpunit\.xml|artisan|storage|vendor|bootstrap|config|database|resources|routes|tests)(/|$) - [F,L,NC]
+
+    # Route all requests cleanly to public/
+    RewriteRule ^$ public/ [L]
+    RewriteRule (.*) public/$1 [L]
+</IfModule>
