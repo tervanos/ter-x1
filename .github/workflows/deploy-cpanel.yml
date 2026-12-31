@@ -253,6 +253,10 @@ jobs:
             exit 0
           fi
 
-          curl -sS --fail-with-body -X POST "https://tervanos.net/_deploy/run" \
+          sleep 5
+
+          curl -sS --fail-with-body \
+            --retry 4 --retry-delay 5 --retry-all-errors --max-time 90 \
+            -X POST "https://tervanos.net/_deploy/run" \
             -H "X-Deploy-Token: $DEPLOY_TOKEN" \
             -H "Accept: application/json"

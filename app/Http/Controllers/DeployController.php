@@ -10,6 +10,8 @@ class DeployController extends Controller
 {
     public function run(Request $request): JsonResponse
     {
+        @set_time_limit(120);
+
         $expected = (string) config('services.deploy.token');
         $provided = (string) ($request->header('X-Deploy-Token') ?: $request->input('token', ''));
 
@@ -81,7 +83,6 @@ class DeployController extends Controller
 
             $run('config:cache');
             $run('route:cache');
-            $run('view:cache');
         } catch (\Throwable $e) {
             return response()->json([
                 'ok' => false,
