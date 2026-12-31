@@ -21,7 +21,7 @@
   --db-topbar-h: 64px;
   --db-radius: 12px;
   --db-radius-sm: 8px;
-  --db-ff: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --db-ff: "Rajdhani", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --db-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -35,7 +35,7 @@ html, body {
   background: var(--db-bg);
   color: var(--db-ink);
   font-family: var(--db-ff);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -85,7 +85,7 @@ a:hover {
 }
 
 .db-sidebar__brand img {
-  height: 28px;
+  height: 34px;
   width: auto;
   display: block;
 }

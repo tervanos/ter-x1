@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0e0e10; background: #f6f5f2; padding: 24px;">
+  <body style="font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0e0e10; background: #f6f5f2; padding: 24px;">
     <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e1dc; border-radius: 10px; padding: 28px;">
       <p style="font-family: monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #2f55ff; margin: 0 0 8px;">Tervanos · Website Inquiry</p>
       <h1 style="font-size: 20px; margin: 0 0 18px;">New Demo / Contact Request</h1>

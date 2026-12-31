@@ -1,6 +1,13 @@
 /* Tervanos custom extensions on top of the home-three design system */
 
 :root {
+  --ff-rajdhani: "Rajdhani", sans-serif;
+  --ff-geist: var(--ff-rajdhani);
+  --ff-instrument-sans: var(--ff-rajdhani);
+  --ff-instrument-serif: var(--ff-rajdhani);
+  --ff-body: var(--ff-rajdhani);
+  --ff-heading: var(--ff-rajdhani);
+  --ff-display: var(--ff-rajdhani);
   --tv-accent: #2f55ff;
   --tv-ok: #17905a;
   --tv-warn: #b45309;
@@ -9,15 +16,23 @@
   --tv-line-soft: rgba(14, 14, 16, 0.07);
 }
 
+body.home-three {
+  --ff-body: var(--ff-rajdhani);
+  --ff-heading: var(--ff-rajdhani);
+  --ff-display: var(--ff-rajdhani);
+  font-family: var(--ff-rajdhani);
+  font-size: 16.5px;
+}
+
 /* Header logo alignment */
 .home-three .brand-logo img {
-  height: 30px;
+  height: 38px;
   width: auto;
   display: block;
 }
 
 .home-three .footer-three__intro .brand-logo img {
-  height: 32px;
+  height: 40px;
   width: auto;
 }
 

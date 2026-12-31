@@ -6,10 +6,11 @@
     <meta name="csrf-token" content="{{ csrf_token() }}" />
     <title>@yield('title', 'Dashboard') — Tervanos QA</title>
 
-    <link rel="icon" href="{{ asset('assets/images/logo/mark-tervanos.svg') }}" type="image/svg+xml" />
+    <link rel="icon" href="{{ asset('assets/images/logo/favicon-tervanos.png') }}" type="image/png" />
+    <link rel="apple-touch-icon" href="{{ asset('assets/images/logo/favicon-tervanos.png') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('assets/plugins/bootstrap.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/plugins/remixicon/remixicon.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/dashboard.css') }}" />
@@ -31,7 +32,7 @@
       <aside class="db-sidebar" id="dbSidebar" aria-label="Dashboard navigation">
         <div class="db-sidebar__brand">
           <a href="{{ route('dashboard') }}" aria-label="Tervanos Dashboard">
-            <img src="{{ asset('assets/images/logo/logo-tervanos.svg') }}" alt="Tervanos" width="132" height="28" />
+            <img src="{{ asset('assets/images/logo/logo-tervanos.png') }}" alt="Tervanos" width="140" height="50" />
           </a>
           <button type="button" class="db-btn db-btn--sm d-lg-none" id="dbCloseSidebar" aria-label="Close menu"><i class="ri-close-line"></i></button>
         </div>

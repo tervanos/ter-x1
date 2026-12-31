@@ -2,7 +2,7 @@
   <div class="container">
     <div class="header-common__wrapper">
       <a href="{{ route('home') }}" class="brand-logo logo" aria-label="Tervanos home">
-        <img src="{{ asset('assets/images/logo/logo-tervanos.svg') }}" alt="Tervanos" width="148" height="32" />
+        <img src="{{ asset('assets/images/logo/logo-tervanos.png') }}" alt="Tervanos" width="140" height="50" />
       </a>
 
       <nav class="mainmenu d-none d-lg-block" aria-label="Main">

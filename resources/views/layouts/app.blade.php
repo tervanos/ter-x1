@@ -11,7 +11,11 @@
     <meta property="og:url" content="{{ url()->current() }}" />
     <title>@yield('title', 'Tervanos — Visual Inspection & Quality Management Platform')</title>
 
-    <link rel="icon" href="{{ asset('assets/images/logo/mark-tervanos.svg') }}" type="image/svg+xml" />
+    <link rel="icon" href="{{ asset('assets/images/logo/favicon-tervanos.png') }}" type="image/png" />
+    <link rel="apple-touch-icon" href="{{ asset('assets/images/logo/favicon-tervanos.png') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('assets/css/plugins.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/tervanos.css') }}" />
@@ -27,7 +31,7 @@
     <div class="preloader" aria-hidden="true">
       <div class="spinner-wrap">
         <div class="preloader-logo">
-          <img src="{{ asset('assets/images/logo/mark-tervanos.svg') }}" alt="" width="40" height="40" class="img-fluid" />
+          <img src="{{ asset('assets/images/logo/favicon-tervanos.png') }}" alt="" width="44" height="44" class="img-fluid" />
         </div>
         <div class="spinner"></div>
       </div>
