@@ -85,7 +85,8 @@ a:hover {
 }
 
 .db-sidebar__brand img {
-  height: 34px;
+  height: 46px;
+  max-height: none;
   width: auto;
   display: block;
 }

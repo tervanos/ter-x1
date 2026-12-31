@@ -26,13 +26,20 @@ body.home-three {
 
 /* Header logo alignment */
 .home-three .brand-logo img {
-  height: 38px;
+  height: 52px;
+  max-height: none;
   width: auto;
   display: block;
 }
 
+.home-three .hamburger_logo .brand-logo img {
+  height: 44px;
+  width: auto;
+}
+
 .home-three .footer-three__intro .brand-logo img {
-  height: 40px;
+  height: 56px;
+  max-height: none;
   width: auto;
 }
 
