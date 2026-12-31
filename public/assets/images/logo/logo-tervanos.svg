@@ -1,11 +1,156 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 32" width="148" height="32" fill="none" role="img" aria-label="Tervanos">
-  <g>
-    <path d="M3 11V6C3 5.17 3.67 4.5 4.5 4.5H9.5" stroke="#0e0e10" stroke-width="2.3" stroke-linecap="square"/>
-    <path d="M18.5 4.5H23.5C24.33 4.5 25 5.17 25 6V11" stroke="#0e0e10" stroke-width="2.3" stroke-linecap="square"/>
-    <path d="M25 21V26C25 26.83 24.33 27.5 23.5 27.5H18.5" stroke="#0e0e10" stroke-width="2.3" stroke-linecap="square"/>
-    <path d="M9.5 27.5H4.5C3.67 27.5 3 26.83 3 26V21" stroke="#0e0e10" stroke-width="2.3" stroke-linecap="square"/>
-    <rect x="9.5" y="11.5" width="9" height="9" rx="1.5" stroke="#2f55ff" stroke-width="1.8"/>
-    <circle cx="14" cy="16" r="2.2" fill="#2f55ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 76" width="348" height="76" fill="none" role="img" aria-label="Tervanos">
+  <defs>
+    <linearGradient id="tvWordmarkGrad" x1="0" y1="0" x2="344" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1144AA"/>
+      <stop offset="28%" stop-color="#113F9C"/>
+      <stop offset="56%" stop-color="#0B2762"/>
+      <stop offset="80%" stop-color="#06132E"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer cobalt optical ring fused cleanly into the top bar + beak cutout -->
+  <path fill="#1144AA" fill-rule="evenodd" d="
+    M31 12
+    H72
+    L69.5 29
+    H55
+    A27 27 0 1 1 31 12
+    Z
+    M31 19
+    A20 20 0 1 0 31 59
+    A20 20 0 1 0 31 19
+    Z
+    M47 18.2
+    H64.5
+    L62.8 25.5
+    H54.2
+    A25 25 0 0 0 47 18.2
+    Z
+  "/>
+
+  <!-- Concentric royal-indigo iris ring -->
+  <path fill="#0A0E9A" fill-rule="evenodd" d="
+    M31 23
+    A16 16 0 1 1 31 55
+    A16 16 0 1 1 31 23
+    Z
+    M31 29
+    A10 10 0 1 0 31 49
+    A10 10 0 1 0 31 29
+    Z
+  "/>
+
+  <!-- Ice-blue inner lens halo -->
+  <circle cx="31" cy="39" r="10" fill="#DCEEFB"/>
+  <!-- Vivid cyan pupil -->
+  <circle cx="31" cy="39" r="6.2" fill="#12A0EC"/>
+  <!-- Dark navy optical center -->
+  <circle cx="31" cy="39" r="2.9" fill="#061452"/>
+
+  <!-- Pure vector wordmark: "tervanos" with cobalt-to-black horizontal gradient -->
+  <g fill="url(#tvWordmarkGrad)">
+    <!-- t (x: 52..81) -->
+    <path d="M52 30 H62 V21 L70.5 18.5 V30 H81 V37.5 H70.5 V62 H62 V37.5 H52 Z"/>
+
+    <!-- e (x: 87..119) -->
+    <path fill-rule="evenodd" d="
+      M99 29
+      H108
+      C115 29 119 33 119 40
+      V48.5
+      H96
+      V50.5
+      C96 53.5 98 55 101.5 55
+      H117.5
+      V62
+      H99
+      C91.5 62 87 57.5 87 50
+      V41
+      C87 33.5 91.5 29 99 29
+      Z
+      M96 42
+      H110.5
+      V40
+      C110.5 37 108.8 35.5 105.5 35.5
+      H101
+      C97.7 35.5 96 37 96 40
+      Z
+    "/>
+
+    <!-- r (x: 127..149) -->
+    <path d="M127 29 H149 V37 H139.5 C136.8 37 135.8 38.4 135.8 41.2 V62 H127 Z"/>
+
+    <!-- v (x: 151..187) -->
+    <path d="M151 29 H160.8 L169 52.8 L177.2 29 H187 L173.8 62 H164.2 Z"/>
+
+    <!-- a (x: 191..224) -->
+    <path fill-rule="evenodd" d="
+      M195 29
+      H212.5
+      C220 29 224 33 224 40.5
+      V62
+      H201.5
+      C194.5 62 191 58 191 52
+      C191 46 194.5 42 201.5 42
+      H215.5
+      V40.5
+      C215.5 37.5 213.5 36 210 36
+      H195
+      Z
+      M203 48.5
+      C200.5 48.5 199.3 49.8 199.3 52
+      C199.3 54.2 200.5 55.5 203 55.5
+      H215.5
+      V48.5
+      Z
+    "/>
+
+    <!-- n (x: 232..264) -->
+    <path d="M232 29 H252 C259.5 29 264 33.5 264 41 V62 H255.2 V42 C255.2 38.2 253.2 36.5 249.5 36.5 H240.8 V62 H232 Z"/>
+
+    <!-- o (x: 272..305) -->
+    <path fill-rule="evenodd" d="
+      M284.5 29
+      H292.5
+      C300.5 29 305 33.5 305 41
+      V50
+      C305 57.5 300.5 62 292.5 62
+      H284.5
+      C276.5 62 272 57.5 272 50
+      V41
+      C272 33.5 276.5 29 284.5 29
+      Z
+      M286 36.5
+      C282.3 36.5 280.7 38.2 280.7 42
+      V49
+      C280.7 52.8 282.3 54.5 286 54.5
+      H291
+      C294.7 54.5 296.3 52.8 296.3 49
+      V42
+      C296.3 38.2 294.7 36.5 291 36.5
+      Z
+    "/>
+
+    <!-- s (x: 312..342) -->
+    <path d="
+      M340.5 29
+      V36
+      H324
+      C321.3 36 320 37.2 320 39
+      C320 40.8 321.3 41.8 324 41.8
+      H332
+      C338.3 41.8 342 45.2 342 51.5
+      C342 58 338 62 331 62
+      H313.5
+      V55
+      H330
+      C332.7 55 334 53.8 334 51.8
+      C334 49.8 332.7 48.6 330 48.6
+      H322
+      C315.7 48.6 312 45.2 312 39.2
+      C312 33 316 29 323 29
+      Z
+    "/>
   </g>
-  <text x="35" y="22.5" font-family="Geist, 'Instrument Sans', system-ui, -apple-system, sans-serif" font-size="20.5" font-weight="650" letter-spacing="-0.035em" fill="#0e0e10">Tervanos</text>
 </svg>

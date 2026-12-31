@@ -27,7 +27,7 @@
         <div class="cell tv-login-wrap">
           <div class="tv-login-card">
             <div class="text-center mb-4">
-              <img src="{{ asset('assets/images/logo/logo-tervanos.png') }}" alt="Tervanos" width="140" height="50" class="mb-3" style="height:44px;width:auto;" />
+              <img src="{{ asset('assets/images/logo/logo-tervanos.svg') }}" alt="Tervanos" width="168" height="37" class="mb-3" style="height:40px;width:auto;" />
               <h1 style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px;">Inspection Workspace</h1>
               <p style="color: var(--text-color2); font-size: 14.5px; margin: 0;">Sign in to manage stations, jobs, visual evidence, defects, and quality reports.</p>
             </div>

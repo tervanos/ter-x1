@@ -4,7 +4,7 @@
       <div class="row g-0 footer-three__top">
         <div class="col-lg-4 footer-three__intro main-info">
           <a href="{{ route('home') }}" class="brand-logo" aria-label="Tervanos home">
-            <img src="{{ asset('assets/images/logo/logo-tervanos.png') }}" alt="Tervanos" width="140" height="50" />
+            <img src="{{ asset('assets/images/logo/logo-tervanos.svg') }}" alt="Tervanos" width="148" height="32" />
           </a>
           <p class="footer-three__line">Centralized visual inspection &amp; quality assurance management for industrial manufacturing.</p>
           <div class="footer-three__ctas">

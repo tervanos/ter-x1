@@ -4,7 +4,7 @@
     <div class="hamburger_top d-flex align-items-center justify-content-between">
       <div class="hamburger_logo">
         <a href="{{ route('home') }}" class="brand-logo mobile_logo" aria-label="Tervanos home">
-          <img src="{{ asset('assets/images/logo/logo-tervanos.png') }}" alt="Tervanos" width="140" height="50" />
+          <img src="{{ asset('assets/images/logo/logo-tervanos.svg') }}" alt="Tervanos" width="148" height="32" />
         </a>
       </div>
       <div class="hamburger_close">
