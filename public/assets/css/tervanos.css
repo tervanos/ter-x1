@@ -47,9 +47,9 @@ body.home-three {
 /* Clean aspect framing for generated editorial photos */
 .home-three .team-tile__media img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 275 / 344;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center;
 }
 
 .home-three .offices-three__card .photo-three img {
@@ -73,7 +73,7 @@ body.home-three {
 
 .home-three .setup-three__photo img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 425 / 292;
   object-fit: cover;
 }
 

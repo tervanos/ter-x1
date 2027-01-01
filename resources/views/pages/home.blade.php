@@ -237,7 +237,7 @@
           <div class="col">
             <a href="{{ route('platform') }}#defects" class="team-tile fade-anim">
               <span class="team-tile__media item-thumb img-frame">
-                <img src="{{ asset('assets/images/tervanos/team-qa.jpg') }}" alt="Quality assurance specialist inspecting a circuit board" width="600" height="800" loading="lazy" />
+                <img src="{{ asset('assets/images/tervanos/team-qa.svg') }}" alt="Quality assurance specialist inspecting a circuit board" width="275" height="344" loading="lazy" />
                 <span class="team-tile__chip"><i class="ri-image-2-line" aria-hidden="true"></i>Evidence <b>Linked</b></span>
               </span>
               <span class="team-tile__body">
@@ -250,7 +250,7 @@
           <div class="col">
             <a href="{{ route('platform') }}#jobs" class="team-tile fade-anim" data-delay="0.06">
               <span class="team-tile__media item-thumb img-frame">
-                <img src="{{ asset('assets/images/tervanos/team-supervisors.jpg') }}" alt="Manufacturing floor supervisor checking batch schedules" width="600" height="800" loading="lazy" />
+                <img src="{{ asset('assets/images/tervanos/team-supervisors.svg') }}" alt="Manufacturing floor supervisor checking batch schedules" width="275" height="344" loading="lazy" />
                 <span class="team-tile__chip"><i class="ri-clipboard-line" aria-hidden="true"></i>Batches <b>Tracked</b></span>
               </span>
               <span class="team-tile__body">
@@ -263,7 +263,7 @@
           <div class="col">
             <a href="{{ route('technology') }}" class="team-tile fade-anim" data-delay="0.12">
               <span class="team-tile__media item-thumb img-frame">
-                <img src="{{ asset('assets/images/tervanos/team-cv-engineers.jpg') }}" alt="Computer vision engineer calibrating an optical camera rig" width="600" height="800" loading="lazy" />
+                <img src="{{ asset('assets/images/tervanos/team-cv-engineers.svg') }}" alt="Computer vision engineer calibrating an optical camera rig" width="275" height="344" loading="lazy" />
                 <span class="team-tile__chip"><i class="ri-cpu-line" aria-hidden="true"></i>Roadmap <b>NVIDIA CV</b></span>
               </span>
               <span class="team-tile__body">
@@ -276,7 +276,7 @@
           <div class="col">
             <a href="{{ route('platform') }}#reporting" class="team-tile fade-anim" data-delay="0.18">
               <span class="team-tile__media item-thumb img-frame">
-                <img src="{{ asset('assets/images/tervanos/team-leadership.jpg') }}" alt="Quality director reviewing inspection audit reports" width="600" height="800" loading="lazy" />
+                <img src="{{ asset('assets/images/tervanos/team-leadership.svg') }}" alt="Quality director reviewing inspection audit reports" width="275" height="344" loading="lazy" />
                 <span class="team-tile__chip"><i class="ri-bar-chart-box-line" aria-hidden="true"></i>Audits <b>Ready</b></span>
               </span>
               <span class="team-tile__body">
@@ -306,7 +306,7 @@
             </div>
             <p class="setup-three__lead fade-anim">Replace scattered spreadsheets and shared drives with a disciplined three-stage visual inspection lifecycle built for repeatable quality assurance.</p>
             <figure class="setup-three__photo img-frame img-reveal">
-              <img src="{{ asset('assets/images/tervanos/architecture-station.jpg') }}" alt="Precision optical vision inspection station over a conveyor rail" width="1200" height="800" loading="lazy" />
+              <img src="{{ asset('assets/images/tervanos/workflow-station.svg') }}" alt="Precision optical vision inspection station over a conveyor rail" width="425" height="292" loading="lazy" />
             </figure>
           </div>
           <div class="col-lg-7 cell setup-three__main">
@@ -520,7 +520,7 @@
             <div class="row g-0 align-items-stretch">
               <div class="col-lg-5">
                 <figure class="story-three__photo img-reveal">
-                  <img src="{{ asset('assets/images/tervanos/architecture-station.jpg') }}" alt="Industrial optical inspection station over conveyor line" width="1200" height="800" loading="lazy" />
+                  <img src="{{ asset('assets/images/tervanos/architecture-station.svg') }}" alt="Industrial optical inspection station over conveyor line" width="472" height="567" loading="lazy" />
                 </figure>
               </div>
               <div class="col-lg-7 story-three__body">
